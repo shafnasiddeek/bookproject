@@ -1,0 +1,12 @@
+{% extends "base_generic.html" %}
+{% block content %}
+<h2>Books</h2>
+<a href="{% url 'book_create' %}">Add New Book</a>
+<ul>
+    {% for book in books %}
+    <li><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></li>
+    {% empty %}
+    <li>No books available.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
